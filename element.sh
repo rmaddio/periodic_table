@@ -18,8 +18,6 @@ PRINT_ELEMENT(){
     QUERY_RESULT=$($PSQL "SELECT elements.atomic_number, elements.name, elements.symbol, types.type,  properties.atomic_mass, properties.melting_point_celsius, properties.boiling_point_celsius  FROM elements JOIN properties ON elements.atomic_number = properties.atomic_number JOIN types ON properties.type_id = types.type_id  WHERE elements.name='$1'")
   elif [[ "$1" =~ ^[A-Z][a-z]{0,1} ]]; then
     QUERY_RESULT=$($PSQL "SELECT elements.atomic_number, elements.name, elements.symbol, types.type,  properties.atomic_mass, properties.melting_point_celsius, properties.boiling_point_celsius  FROM elements JOIN properties ON elements.atomic_number = properties.atomic_number JOIN types ON properties.type_id = types.type_id  WHERE elements.symbol='$1'")
-  else
-    echo 'TODO'
   fi
   if [[ -z "$QUERY_RESULT" ]]; then
     echo "I could not find that element in the database."
